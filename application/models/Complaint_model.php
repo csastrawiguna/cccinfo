@@ -10,15 +10,6 @@ class Complaint_model extends CI_Model
     {
         $this->complaint = $this->load->database('complaint', TRUE);
     }
-    // get complaint data query to table complaint_list join progress_detail
-    // public function getComplaintByPeriod($params)
-    // {
-    //     if ($params['status'] == "complaint_list.claim_status LIKE '%%'") {
-    //         return $this->_getComplaintByPeriodCaseclosed($params);
-    //     } else {
-    //         return $this->_getComplaintByPeriodInprogress($params);
-    //     }
-    // }
 
     // DataTables AJAX
     private function _get_datatables_query($params, $search = null)

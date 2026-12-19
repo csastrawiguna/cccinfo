@@ -1391,6 +1391,27 @@ $(function () {
 		});
 	});
 
+	// Update Complaint Solution
+	$("#complaintSolutionSubmit").on("click", function(){
+		var complaintId = $("#complaintSolutionId").val();
+		var solution = $("#complaintSolution").val();
+		var solutionDate = $("#solutionDate").val();
+
+		$.ajax({
+			url: baseUrl + "complaint/updateSolution",
+			data: {
+				id : complaintId,
+				solution : solution,
+				solutionDate : solutionDate
+			},
+			dataType: "json",
+			method: "post",
+			success: function(data) {
+				SwalConfirmReload('Berhasil', 'Complaint solution sudah update', 'OK', 'success'); 
+			}
+		});
+	});
+
 	// input complaint select service branch
 	$("#complaintInputPicReport1Type").on("change", function () {
 		var serviceType = $(this).val();
@@ -1624,8 +1645,10 @@ $(function () {
 			dataType : 'json',
 			success : function(data) {
 				$("#complaintListFilterStartPeriod").val(data);
-				$("#complaintListFilterStatus").val("In progress & new");
-				complaintListFilterSubmit();
+				$("#complaintListFilterStatusNoSolution").prop("checked", true);
+				$("#complaintListFilterStatusHasSolution").prop("checked", true);
+				$("#complaintListFilterStatusCaseClosed").prop("checked", false);
+				complaintListTable.ajax.reload();
 			}
 		});
 	}
@@ -1656,10 +1679,10 @@ $(function () {
 	    }, 500);
     }
 
-	function complaintListFilterSubmit() {
-		$("#complaintFilterRow div form").removeAttr("action");
-		$("#complaintFilterRow div form").submit();
-	}
+	// function complaintListFilterSubmit() {
+	// 	$("#complaintFilterRow div form").removeAttr("action");
+	// 	$("#complaintFilterRow div form").submit();
+	// }
 
 	// delete complaint by list
 	$(".container-fluid").on("click", ".buttonComplaintDelete", function (e) {

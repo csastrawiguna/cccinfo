@@ -49,10 +49,6 @@
 <script src="<?= base_url(); ?>assets/js/toastr.min.js"></script>
 <!-- Select2 -->
 <script src="<?= base_url(); ?>assets/js/select2.min.js"></script>
-<!-- VueJS -->
-<script src="<?= base_url(); ?>assets/js/vue.global.js"></script>
-<!-- <script src="<?= base_url(); ?>assets/js/vue.global.prod.js"></script> -->
-<script src="<?= base_url(); ?>assets/js/axios.min.js"></script>
 <!-- Script sendiri -->
 <!-- JS Variabel -->
 <script>
